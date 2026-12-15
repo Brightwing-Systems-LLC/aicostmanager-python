@@ -53,6 +53,8 @@ See [`config.md`](config.md) for the full list of settings.
 The tracker supports multiple delivery strategies. The default ``IMMEDIATE`` mode sends each record
 synchronously with up to three retries for transient errors. By default, failures to reach the
 tracking API are logged and ignored; set ``AICM_RAISE_ON_ERROR=true`` to raise exceptions instead. Use
+``BACKGROUND`` for non-blocking delivery that sends records in batches from an
+in-memory queue (see [Background Delivery](background_delivery.md)), or
 ``PERSISTENT_QUEUE`` for a durable SQLite-backed queue with background
 delivery.
 

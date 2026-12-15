@@ -4,6 +4,7 @@ import os
 from pathlib import Path
 from typing import Any
 
+from .background import BackgroundDelivery
 from .base import Delivery, DeliveryConfig, DeliveryType
 from .immediate import ImmediateDelivery
 from .persistent import PersistentDelivery
@@ -26,9 +27,20 @@ def create_delivery(
     factory = {
         DeliveryType.IMMEDIATE: ImmediateDelivery,
         DeliveryType.PERSISTENT_QUEUE: PersistentDelivery,
+        DeliveryType.BACKGROUND: BackgroundDelivery,
     }
     if delivery_type not in factory:
         raise ValueError(f"Unsupported delivery type: {delivery_type}")
+
+    if delivery_type is DeliveryType.BACKGROUND:
+        params = {
+            "max_batch_size": kwargs.get("max_batch_size", 500),
+            "max_attempts": kwargs.get("max_attempts", 3),
+            "on_drop": kwargs.get("on_drop"),
+        }
+        if kwargs.get("queue_maxsize") is not None:
+            params["maxsize"] = kwargs["queue_maxsize"]
+        return BackgroundDelivery(config, **params)
 
     if delivery_type is DeliveryType.PERSISTENT_QUEUE:
         db_path = kwargs.get("db_path") or str(

@@ -60,6 +60,7 @@ class Tracker:
         max_attempts = int(_get("AICM_MAX_ATTEMPTS", "3"))
         max_retries = int(_get("AICM_MAX_RETRIES", "5"))
         max_batch_size = int(_get("AICM_MAX_BATCH_SIZE", "1000"))
+        queue_maxsize = _get("AICM_QUEUE_MAXSIZE")
         log_bodies_val = _get("AICM_LOG_BODIES", "false")
         log_bodies = str(log_bodies_val).lower() in {"1", "true", "yes", "on"}
 
@@ -110,6 +111,7 @@ class Tracker:
                 max_attempts=max_attempts,
                 max_retries=max_retries,
                 max_batch_size=max_batch_size,
+                queue_maxsize=int(queue_maxsize) if queue_maxsize else None,
                 log_bodies=log_bodies,
                 raise_on_error=raise_on_error,
             )
