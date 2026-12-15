@@ -25,6 +25,7 @@ from ..logger import create_logger
 class DeliveryType(str, Enum):
     IMMEDIATE = "immediate"
     PERSISTENT_QUEUE = "persistent_queue"
+    BACKGROUND = "background"
 
 
 @dataclass

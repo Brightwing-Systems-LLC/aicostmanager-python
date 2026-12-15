@@ -1,6 +1,6 @@
 """Python SDK for the AICostManager API."""
 
-__version__ = "0.4.0"
+__version__ = "0.5.0"
 
 from .client import (
     AICMError,
@@ -15,6 +15,7 @@ from .client import (
 from .config_manager import ConfigManager
 from .costs import CostQueryManager
 from .delivery import (
+    BackgroundDelivery,
     Delivery,
     DeliveryConfig,
     DeliveryType,
@@ -45,6 +46,7 @@ __all__ = [
     "UsageLimitExceeded",
     "NoCostsTrackedException",
     "ConfigManager",
+    "BackgroundDelivery",
     "Delivery",
     "DeliveryType",
     "create_delivery",

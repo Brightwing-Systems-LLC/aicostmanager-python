@@ -2,6 +2,20 @@
 
 All notable changes to this project will be documented in this file.
 
+## [0.5.0] - 2026-12-15
+
+### Added
+- **`BackgroundDelivery`**, a non-blocking delivery for web apps and workers.
+  `track()` puts the record on a bounded in-memory queue and returns; one worker
+  thread sends whatever has accumulated, up to `max_batch_size` records, in a
+  single `/track` request. Delivery keeps up with traffic instead of being held
+  to one round trip per record. Every record is either sent or passed to an
+  `on_drop(payloads, reason, error)` callback (`queue_full`, `delivery_failed`,
+  `abandoned`). `drain(timeout)` waits for the queue to empty. A batch the
+  server rejects with 400/422 is resent record by record, so only invalid
+  records are lost. Survives fork. Select it with `delivery_type="background"`
+  or `AICM_DELIVERY_TYPE=BACKGROUND`; `AICM_QUEUE_MAXSIZE` sets the queue size.
+
 ## [0.4.0] - 2026-11-03
 
 ### Added
